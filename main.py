@@ -22,8 +22,12 @@ with st.sidebar:
     children = st.number_input("How many children?", min_value=0, value=0, step=1)
     currency = st.text_input("Currency?", value="USD", max_chars=3).upper().strip()
 
-
-model = ChatOpenAI(model="gpt-6.3-astra", api_key=os.environ["KODEKEY_API_KEY"], base_url="https://api.ai.kodekloud.com")
+OPENROUTER_API_KEY=os.environ["OPENROUTER_API_KEY"]
+model = ChatOpenAI(
+    model="nvidia/nemotron-3.5-super-vl:free", 
+    api_key=OPENROUTER_API_KEY, 
+    base_url="https://openrouter.ai/api/v1"
+)
 
 def fetch_flights(origin, dest, grown_ups, kids, currency, date):
     query = create_query(
